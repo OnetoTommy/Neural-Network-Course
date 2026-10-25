@@ -1,0 +1,25 @@
+{
+  "architecture": "(10/ReLU)-(8/ReLU)^2-(4/ReLU)-(1/Sigmoid)",
+  "trainable_parameters": 261,
+  "hyperparameters": {
+    "epochs": 300,
+    "learning_rate": 0.05,
+    "batch_size": 32,
+    "optimizer": "mini-batch gradient descent",
+    "loss": "binary cross-entropy"
+  },
+  "test_accuracy_before_training": 0.375,
+  "train_loss": 0.0144,
+  "test_loss": 0.2771,
+  "train_accuracy": 0.995,
+  "test_accuracy": 0.95,
+  "test_precision": 0.9252,
+  "test_recall": 0.9802,
+  "test_f1": 0.9519,
+  "confusion_matrix": {
+    "tn": 91,
+    "fp": 8,
+    "fn": 2,
+    "tp": 99
+  }
+}

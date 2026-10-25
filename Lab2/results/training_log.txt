@@ -1,0 +1,41 @@
+Lab 2 - Training the multilayer neural network from Lab 1
+Training set: 800 fruits (399 oranges, 401 apples)
+Test set:     200 fruits
+Features:     weight_g, diameter_cm, hue_deg, roughness, sugar_brix
+
+Model: (10/ReLU) - (8/ReLU)^2 - (4/ReLU) - (1/Sigmoid)
+  layer 1:  5 -> 10  relu
+  layer 2: 10 ->  8  relu
+  layer 3:  8 ->  8  relu
+  layer 4:  8 ->  4  relu
+  layer 5:  4 ->  1  sigmoid
+  trainable parameters: 261
+Hyperparameters: epochs=300, learning_rate=0.05, batch_size=32, loss=binary cross-entropy
+
+Test accuracy before training: 0.3750
+
+epoch    1 | train loss 0.6215  acc 0.6813 | test loss 0.6196  acc 0.7000
+epoch   25 | train loss 0.0976  acc 0.9850 | test loss 0.1461  acc 0.9600
+epoch   50 | train loss 0.0577  acc 0.9888 | test loss 0.1215  acc 0.9650
+epoch   75 | train loss 0.0463  acc 0.9888 | test loss 0.1356  acc 0.9600
+epoch  100 | train loss 0.0390  acc 0.9900 | test loss 0.1711  acc 0.9550
+epoch  125 | train loss 0.0338  acc 0.9912 | test loss 0.1972  acc 0.9500
+epoch  150 | train loss 0.0251  acc 0.9950 | test loss 0.1972  acc 0.9550
+epoch  175 | train loss 0.0304  acc 0.9900 | test loss 0.2213  acc 0.9500
+epoch  200 | train loss 0.0192  acc 0.9950 | test loss 0.2059  acc 0.9550
+epoch  225 | train loss 0.0160  acc 0.9950 | test loss 0.2422  acc 0.9500
+epoch  250 | train loss 0.0180  acc 0.9950 | test loss 0.2598  acc 0.9500
+epoch  275 | train loss 0.0136  acc 0.9975 | test loss 0.2649  acc 0.9500
+epoch  300 | train loss 0.0144  acc 0.9950 | test loss 0.2771  acc 0.9500
+
+Final results
+  training loss 0.0144, accuracy 0.9950
+  test loss     0.2771, accuracy 0.9500
+  test precision 0.9252, recall 0.9802, F1 0.9519 (orange = positive class)
+
+Test confusion matrix (rows = actual, columns = predicted)
+             apple  orange
+  apple         91       8
+  orange         2      99
+
+Result snapshots saved to Lab2/results/
