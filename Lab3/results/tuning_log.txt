@@ -1,0 +1,147 @@
+Lab 3 - Tuning the multilayer neural network from Lab 2
+Model: (10/ReLU) - (8/ReLU)^2 - (4/ReLU) - (1/Sigmoid), 261 parameters
+Training set: 800 fruits, test set: 200 fruits (test set not used for tuning)
+Search space: learning rate [0.01, 0.03, 0.1, 0.3, 0.6]
+              batch size    [16, 32, 64, 128]
+              L2 strength   [0.0, 0.0001, 0.001, 0.01, 0.03]
+              epochs        1-200, minimum of the fold-averaged validation loss curve
+100 configurations x 5-fold cross-validation
+
+Baseline (Lab 2: lr=0.05, batch=32, L2=0, 300 epochs): CV loss 0.1407, CV accuracy 0.9700
+
+[  1/100] lr=0.01   batch=16   L2=0      -> CV loss 0.0924  acc 0.9750  epochs 190  (6s)
+[  2/100] lr=0.01   batch=16   L2=0.0001 -> CV loss 0.0920  acc 0.9750  epochs 190  (12s)
+[  3/100] lr=0.01   batch=16   L2=0.001  -> CV loss 0.0900  acc 0.9700  epochs 190  (19s)
+[  4/100] lr=0.01   batch=16   L2=0.01   -> CV loss 0.0857  acc 0.9738  epochs 196  (26s)
+[  5/100] lr=0.01   batch=16   L2=0.03   -> CV loss 0.1212  acc 0.9613  epochs 198  (32s)
+[  6/100] lr=0.01   batch=32   L2=0      -> CV loss 0.1044  acc 0.9725  epochs 200  (35s)
+[  7/100] lr=0.01   batch=32   L2=0.0001 -> CV loss 0.1044  acc 0.9725  epochs 200  (39s)
+[  8/100] lr=0.01   batch=32   L2=0.001  -> CV loss 0.1044  acc 0.9725  epochs 200  (42s)
+[  9/100] lr=0.01   batch=32   L2=0.01   -> CV loss 0.1124  acc 0.9688  epochs 200  (45s)
+[ 10/100] lr=0.01   batch=32   L2=0.03   -> CV loss 0.1426  acc 0.9550  epochs 200  (49s)
+[ 11/100] lr=0.01   batch=64   L2=0      -> CV loss 0.1535  acc 0.9650  epochs 200  (51s)
+[ 12/100] lr=0.01   batch=64   L2=0.0001 -> CV loss 0.1536  acc 0.9650  epochs 200  (53s)
+[ 13/100] lr=0.01   batch=64   L2=0.001  -> CV loss 0.1543  acc 0.9650  epochs 200  (55s)
+[ 14/100] lr=0.01   batch=64   L2=0.01   -> CV loss 0.1624  acc 0.9587  epochs 200  (57s)
+[ 15/100] lr=0.01   batch=64   L2=0.03   -> CV loss 0.1866  acc 0.9513  epochs 200  (59s)
+[ 16/100] lr=0.01   batch=128  L2=0      -> CV loss 0.2387  acc 0.9488  epochs 200  (60s)
+[ 17/100] lr=0.01   batch=128  L2=0.0001 -> CV loss 0.2388  acc 0.9488  epochs 200  (61s)
+[ 18/100] lr=0.01   batch=128  L2=0.001  -> CV loss 0.2394  acc 0.9488  epochs 200  (63s)
+[ 19/100] lr=0.01   batch=128  L2=0.01   -> CV loss 0.2476  acc 0.9437  epochs 200  (64s)
+[ 20/100] lr=0.01   batch=128  L2=0.03   -> CV loss 0.2698  acc 0.9400  epochs 200  (65s)
+[ 21/100] lr=0.03   batch=16   L2=0      -> CV loss 0.0917  acc 0.9750  epochs  65  (71s)
+[ 22/100] lr=0.03   batch=16   L2=0.0001 -> CV loss 0.0911  acc 0.9750  epochs  65  (78s)
+[ 23/100] lr=0.03   batch=16   L2=0.001  -> CV loss 0.0831  acc 0.9725  epochs 159  (84s)
+[ 24/100] lr=0.03   batch=16   L2=0.01   -> CV loss 0.0726  acc 0.9738  epochs 196  (90s)
+[ 25/100] lr=0.03   batch=16   L2=0.03   -> CV loss 0.1097  acc 0.9613  epochs 195  (96s)
+[ 26/100] lr=0.03   batch=32   L2=0      -> CV loss 0.0918  acc 0.9725  epochs 124  (99s)
+[ 27/100] lr=0.03   batch=32   L2=0.0001 -> CV loss 0.0923  acc 0.9713  epochs 124  (103s)
+[ 28/100] lr=0.03   batch=32   L2=0.001  -> CV loss 0.0909  acc 0.9725  epochs 120  (106s)
+[ 29/100] lr=0.03   batch=32   L2=0.01   -> CV loss 0.0797  acc 0.9725  epochs 196  (109s)
+[ 30/100] lr=0.03   batch=32   L2=0.03   -> CV loss 0.1149  acc 0.9613  epochs 198  (113s)
+[ 31/100] lr=0.03   batch=64   L2=0      -> CV loss 0.0944  acc 0.9713  epochs 198  (115s)
+[ 32/100] lr=0.03   batch=64   L2=0.0001 -> CV loss 0.0942  acc 0.9725  epochs 198  (117s)
+[ 33/100] lr=0.03   batch=64   L2=0.001  -> CV loss 0.0934  acc 0.9738  epochs 198  (119s)
+[ 34/100] lr=0.03   batch=64   L2=0.01   -> CV loss 0.0936  acc 0.9738  epochs 200  (121s)
+[ 35/100] lr=0.03   batch=64   L2=0.03   -> CV loss 0.1284  acc 0.9613  epochs 200  (123s)
+[ 36/100] lr=0.03   batch=128  L2=0      -> CV loss 0.1209  acc 0.9688  epochs 200  (124s)
+[ 37/100] lr=0.03   batch=128  L2=0.0001 -> CV loss 0.1209  acc 0.9675  epochs 200  (126s)
+[ 38/100] lr=0.03   batch=128  L2=0.001  -> CV loss 0.1213  acc 0.9700  epochs 200  (127s)
+[ 39/100] lr=0.03   batch=128  L2=0.01   -> CV loss 0.1299  acc 0.9650  epochs 200  (128s)
+[ 40/100] lr=0.03   batch=128  L2=0.03   -> CV loss 0.1570  acc 0.9537  epochs 200  (130s)
+[ 41/100] lr=0.1    batch=16   L2=0      -> CV loss 0.0810  acc 0.9788  epochs  44  (136s)
+[ 42/100] lr=0.1    batch=16   L2=0.0001 -> CV loss 0.0845  acc 0.9762  epochs  44  (142s)
+[ 43/100] lr=0.1    batch=16   L2=0.001  -> CV loss 0.0800  acc 0.9750  epochs  44  (148s)
+[ 44/100] lr=0.1    batch=16   L2=0.01   -> CV loss 0.0688  acc 0.9788  epochs 138  (154s)
+[ 45/100] lr=0.1    batch=16   L2=0.03   -> CV loss 0.1069  acc 0.9587  epochs 145  (160s)
+[ 46/100] lr=0.1    batch=32   L2=0      -> CV loss 0.0880  acc 0.9713  epochs  49  (164s)
+[ 47/100] lr=0.1    batch=32   L2=0.0001 -> CV loss 0.0883  acc 0.9725  epochs  49  (167s)
+[ 48/100] lr=0.1    batch=32   L2=0.001  -> CV loss 0.0843  acc 0.9775  epochs  70  (170s)
+[ 49/100] lr=0.1    batch=32   L2=0.01   -> CV loss 0.0699  acc 0.9725  epochs 196  (174s)
+[ 50/100] lr=0.1    batch=32   L2=0.03   -> CV loss 0.1077  acc 0.9613  epochs 195  (177s)
+[ 51/100] lr=0.1    batch=64   L2=0      -> CV loss 0.0873  acc 0.9762  epochs 113  (179s)
+[ 52/100] lr=0.1    batch=64   L2=0.0001 -> CV loss 0.0861  acc 0.9762  epochs 113  (181s)
+[ 53/100] lr=0.1    batch=64   L2=0.001  -> CV loss 0.0821  acc 0.9775  epochs 190  (183s)
+[ 54/100] lr=0.1    batch=64   L2=0.01   -> CV loss 0.0728  acc 0.9762  epochs 196  (186s)
+[ 55/100] lr=0.1    batch=64   L2=0.03   -> CV loss 0.1103  acc 0.9613  epochs 195  (188s)
+[ 56/100] lr=0.1    batch=128  L2=0      -> CV loss 0.0915  acc 0.9750  epochs 138  (189s)
+[ 57/100] lr=0.1    batch=128  L2=0.0001 -> CV loss 0.0916  acc 0.9750  epochs 138  (190s)
+[ 58/100] lr=0.1    batch=128  L2=0.001  -> CV loss 0.0903  acc 0.9713  epochs 163  (192s)
+[ 59/100] lr=0.1    batch=128  L2=0.01   -> CV loss 0.0814  acc 0.9750  epochs 196  (193s)
+[ 60/100] lr=0.1    batch=128  L2=0.03   -> CV loss 0.1171  acc 0.9613  epochs 198  (194s)
+[ 61/100] lr=0.3    batch=16   L2=0      -> CV loss 0.0808  acc 0.9725  epochs  19  (200s)
+[ 62/100] lr=0.3    batch=16   L2=0.0001 -> CV loss 0.0839  acc 0.9688  epochs  19  (206s)
+[ 63/100] lr=0.3    batch=16   L2=0.001  -> CV loss 0.0805  acc 0.9725  epochs  19  (213s)
+[ 64/100] lr=0.3    batch=16   L2=0.01   -> CV loss 0.0694  acc 0.9750  epochs 159  (219s)
+[ 65/100] lr=0.3    batch=16   L2=0.03   -> CV loss 0.1101  acc 0.9550  epochs 122  (225s)
+[ 66/100] lr=0.3    batch=32   L2=0      -> CV loss 0.0809  acc 0.9713  epochs  19  (228s)
+[ 67/100] lr=0.3    batch=32   L2=0.0001 -> CV loss 0.0792  acc 0.9713  epochs  19  (232s)
+[ 68/100] lr=0.3    batch=32   L2=0.001  -> CV loss 0.0791  acc 0.9738  epochs  23  (239s)
+[ 69/100] lr=0.3    batch=32   L2=0.01   -> CV loss 0.0675  acc 0.9763  epochs 162  (243s)
+[ 70/100] lr=0.3    batch=32   L2=0.03   -> CV loss 0.1061  acc 0.9600  epochs 153  (247s)
+[ 71/100] lr=0.3    batch=64   L2=0      -> CV loss 0.0786  acc 0.9750  epochs  49  (249s)
+[ 72/100] lr=0.3    batch=64   L2=0.0001 -> CV loss 0.0773  acc 0.9762  epochs  49  (252s)
+[ 73/100] lr=0.3    batch=64   L2=0.001  -> CV loss 0.0735  acc 0.9763  epochs  49  (254s)
+[ 74/100] lr=0.3    batch=64   L2=0.01   -> CV loss 0.0674  acc 0.9788  epochs 192  (257s)
+[ 75/100] lr=0.3    batch=64   L2=0.03   -> CV loss 0.1074  acc 0.9625  epochs 197  (259s)
+[ 76/100] lr=0.3    batch=128  L2=0      -> CV loss 0.0874  acc 0.9725  epochs  49  (260s)
+[ 77/100] lr=0.3    batch=128  L2=0.0001 -> CV loss 0.0841  acc 0.9788  epochs 112  (261s)
+[ 78/100] lr=0.3    batch=128  L2=0.001  -> CV loss 0.0851  acc 0.9725  epochs  68  (263s)
+[ 79/100] lr=0.3    batch=128  L2=0.01   -> CV loss 0.0709  acc 0.9762  epochs 163  (264s)
+[ 80/100] lr=0.3    batch=128  L2=0.03   -> CV loss 0.1084  acc 0.9625  epochs 195  (266s)
+[ 81/100] lr=0.6    batch=16   L2=0      -> CV loss 0.0791  acc 0.9725  epochs  13  (273s)
+[ 82/100] lr=0.6    batch=16   L2=0.0001 -> CV loss 0.0766  acc 0.9800  epochs  20  (279s)
+[ 83/100] lr=0.6    batch=16   L2=0.001  -> CV loss 0.0728  acc 0.9762  epochs 138  (286s)
+[ 84/100] lr=0.6    batch=16   L2=0.01   -> CV loss 0.0771  acc 0.9700  epochs 189  (293s)
+[ 85/100] lr=0.6    batch=16   L2=0.03   -> CV loss 0.1216  acc 0.9575  epochs 105  (300s)
+[ 86/100] lr=0.6    batch=32   L2=0      -> CV loss 0.0848  acc 0.9713  epochs  12  (304s)
+[ 87/100] lr=0.6    batch=32   L2=0.0001 -> CV loss 0.0824  acc 0.9762  epochs  23  (308s)
+[ 88/100] lr=0.6    batch=32   L2=0.001  -> CV loss 0.0768  acc 0.9738  epochs  31  (311s)
+[ 89/100] lr=0.6    batch=32   L2=0.01   -> CV loss 0.0753  acc 0.9725  epochs 145  (315s)
+[ 90/100] lr=0.6    batch=32   L2=0.03   -> CV loss 0.1145  acc 0.9613  epochs 145  (319s)
+[ 91/100] lr=0.6    batch=64   L2=0      -> CV loss 0.0751  acc 0.9750  epochs  19  (321s)
+[ 92/100] lr=0.6    batch=64   L2=0.0001 -> CV loss 0.0757  acc 0.9700  epochs  19  (323s)
+[ 93/100] lr=0.6    batch=64   L2=0.001  -> CV loss 0.0744  acc 0.9700  epochs  19  (325s)
+[ 94/100] lr=0.6    batch=64   L2=0.01   -> CV loss 0.0707  acc 0.9725  epochs 162  (327s)
+[ 95/100] lr=0.6    batch=64   L2=0.03   -> CV loss 0.1084  acc 0.9612  epochs 115  (329s)
+[ 96/100] lr=0.6    batch=128  L2=0      -> CV loss 0.0808  acc 0.9763  epochs  49  (330s)
+[ 97/100] lr=0.6    batch=128  L2=0.0001 -> CV loss 0.0826  acc 0.9738  epochs  41  (332s)
+[ 98/100] lr=0.6    batch=128  L2=0.001  -> CV loss 0.0800  acc 0.9738  epochs  49  (333s)
+[ 99/100] lr=0.6    batch=128  L2=0.01   -> CV loss 0.0683  acc 0.9762  epochs 167  (334s)
+[100/100] lr=0.6    batch=128  L2=0.03   -> CV loss 0.1099  acc 0.9613  epochs 189  (336s)
+
+Top 10 configurations by mean CV validation loss
+  rank        lr  batch       L2   CV loss   CV acc  epochs
+  1          0.3     64     0.01    0.0674   0.9788     192
+  2          0.3     32     0.01    0.0675   0.9763     162
+  3          0.6    128     0.01    0.0683   0.9762     167
+  4          0.1     16     0.01    0.0688   0.9788     138
+  5          0.3     16     0.01    0.0694   0.9750     159
+  6          0.1     32     0.01    0.0699   0.9725     196
+  7          0.6     64     0.01    0.0707   0.9725     162
+  8          0.3    128     0.01    0.0709   0.9762     163
+  9         0.03     16     0.01    0.0726   0.9738     196
+  10         0.1     64     0.01    0.0728   0.9762     196
+
+Chosen hyperparameters: learning_rate=0.3, batch_size=64, l2=0.01, epochs=192
+
+Baseline (Lab 2) vs tuned (Lab 3)
+                                      baseline     tuned
+  5-fold CV validation loss             0.1407    0.0674
+  5-fold CV validation accuracy         0.9700    0.9788
+  train loss                            0.0144    0.0522
+  train accuracy                        0.9950    0.9888
+  test loss                             0.2771    0.1001
+  test accuracy                         0.9500    0.9650
+  test precision                        0.9252    0.9434
+  test recall                           0.9802    0.9901
+  test f1                               0.9519    0.9662
+  test accuracy, mean of 5 seeds        0.9510    0.9650
+    standard deviation                  0.0058    0.0000
+
+Tuned model, test confusion matrix (rows = actual, columns = predicted)
+             apple  orange
+  apple         93       6
+  orange         1     100
+
+Result snapshots saved to Lab3/results/

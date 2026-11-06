@@ -1,0 +1,123 @@
+{
+  "architecture": "(10/ReLU)-(8/ReLU)^2-(4/ReLU)-(1/Sigmoid)",
+  "search_space": {
+    "learning_rate": [
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      0.6
+    ],
+    "batch_size": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "l2": [
+      0.0,
+      0.0001,
+      0.001,
+      0.01,
+      0.03
+    ],
+    "epochs": "1-200, minimum of the fold-averaged validation loss curve"
+  },
+  "selection": "lowest mean 5-fold CV validation loss on the training set",
+  "baseline_hyperparameters": {
+    "learning_rate": 0.05,
+    "batch_size": 32,
+    "l2": 0.0,
+    "epochs": 300
+  },
+  "tuned_hyperparameters": {
+    "learning_rate": 0.3,
+    "batch_size": 64,
+    "l2": 0.01,
+    "epochs": 192
+  },
+  "baseline": {
+    "cv": {
+      "val_loss": 0.1407,
+      "val_loss_std": 0.0414,
+      "val_acc": 0.97,
+      "val_acc_std": 0.0061,
+      "best_epoch": 300
+    },
+    "train": {
+      "loss": 0.0144,
+      "accuracy": 0.995,
+      "precision": 0.9901,
+      "recall": 1.0,
+      "f1": 0.995,
+      "confusion_matrix": {
+        "tn": 397,
+        "fp": 4,
+        "fn": 0,
+        "tp": 399
+      }
+    },
+    "test": {
+      "loss": 0.2771,
+      "accuracy": 0.95,
+      "precision": 0.9252,
+      "recall": 0.9802,
+      "f1": 0.9519,
+      "confusion_matrix": {
+        "tn": 91,
+        "fp": 8,
+        "fn": 2,
+        "tp": 99
+      }
+    },
+    "test_accuracy_seeds": [
+      0.95,
+      0.955,
+      0.945,
+      0.96,
+      0.945
+    ]
+  },
+  "tuned": {
+    "cv": {
+      "val_loss": 0.0674,
+      "val_loss_std": 0.0106,
+      "val_acc": 0.9788,
+      "val_acc_std": 0.0075,
+      "best_epoch": 192
+    },
+    "train": {
+      "loss": 0.0522,
+      "accuracy": 0.9888,
+      "precision": 0.9851,
+      "recall": 0.9925,
+      "f1": 0.9888,
+      "confusion_matrix": {
+        "tn": 395,
+        "fp": 6,
+        "fn": 3,
+        "tp": 396
+      }
+    },
+    "test": {
+      "loss": 0.1001,
+      "accuracy": 0.965,
+      "precision": 0.9434,
+      "recall": 0.9901,
+      "f1": 0.9662,
+      "confusion_matrix": {
+        "tn": 93,
+        "fp": 6,
+        "fn": 1,
+        "tp": 100
+      }
+    },
+    "test_accuracy_seeds": [
+      0.965,
+      0.965,
+      0.965,
+      0.965,
+      0.965
+    ]
+  }
+}

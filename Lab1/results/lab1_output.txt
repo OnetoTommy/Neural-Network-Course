@@ -1,0 +1,30 @@
+Model: (10/ReLU) - (8/ReLU)^2 - (4/ReLU) - (1/Sigmoid)
+layer   shape       activation    params
+1       5 -> 10     relu              60
+2       10 -> 8     relu              88
+3       8 -> 8      relu              72
+4       8 -> 4      relu              36
+5       4 -> 1      sigmoid            5
+input features: 5, total trainable parameters: 261
+
+epoch    1  loss 0.6214  train accuracy 0.6813
+epoch   50  loss 0.0571  train accuracy 0.9888
+epoch  100  loss 0.0390  train accuracy 0.9900
+epoch  150  loss 0.0249  train accuracy 0.9938
+epoch  200  loss 0.0191  train accuracy 0.9938
+epoch  250  loss 0.0179  train accuracy 0.9962
+epoch  300  loss 0.0174  train accuracy 0.9938
+
+Train accuracy: 0.9938
+Test accuracy:  0.9500
+
+Test confusion matrix (rows = actual, columns = predicted):
+             apple  orange
+apple           91       8
+orange           2      99
+
+Predictions for new fruits:
+  weight_g=165, diameter_cm=7.2, hue_deg=12, roughness=0.15, sugar_brix=13 -> P(orange) = 0.000 -> apple
+  weight_g=200, diameter_cm=8, hue_deg=31, roughness=0.6, sugar_brix=10.5 -> P(orange) = 0.994 -> orange
+  weight_g=180, diameter_cm=7.5, hue_deg=95, roughness=0.18, sugar_brix=11.5 -> P(orange) = 0.000 -> apple
+  weight_g=175, diameter_cm=7.6, hue_deg=40, roughness=0.35, sugar_brix=12 -> P(orange) = 0.885 -> orange
