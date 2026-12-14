@@ -1,0 +1,16 @@
+{
+  "model": "wav2vec2",
+  "checkpoint": "checkpoints/wav2vec2_best.pt",
+  "split": "test-clean",
+  "num_utterances": 2620,
+  "audio_hours": 5.403,
+  "wer": 0.0941,
+  "cer": 0.0281,
+  "num_params": 90193565,
+  "best_epoch": 22,
+  "valid_wer": 0.09146722546965184,
+  "eval_time_sec": 82.2,
+  "real_time_factor": 0.0042,
+  "device": "cuda",
+  "decoder": "greedy"
+}

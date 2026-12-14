@@ -1,0 +1,10 @@
+{
+  "alpha": 0.7,
+  "beta": 3.0,
+  "valid_wer": 0.7032,
+  "valid_cer": 0.4028,
+  "greedy_valid_wer": 0.8662,
+  "num_utterances": 500,
+  "lm": "/content/data/lm/3-gram.pruned.1e-7.arpa",
+  "beam_width": 50
+}

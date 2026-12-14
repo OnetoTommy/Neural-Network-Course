@@ -1,0 +1,15 @@
+{
+  "model": "rnn",
+  "checkpoint": "checkpoints/rnn_best.pt",
+  "split": "test-clean",
+  "num_utterances": 2620,
+  "audio_hours": 5.403,
+  "wer": 0.8728,
+  "cer": 0.4048,
+  "num_params": 376589,
+  "best_epoch": 36,
+  "valid_wer": 0.8740855115620749,
+  "eval_time_sec": 18.7,
+  "real_time_factor": 0.001,
+  "device": "cuda"
+}

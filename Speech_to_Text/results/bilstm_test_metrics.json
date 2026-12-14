@@ -1,0 +1,15 @@
+{
+  "model": "bilstm",
+  "checkpoint": "checkpoints/bilstm_best.pt",
+  "split": "test-clean",
+  "num_utterances": 2620,
+  "audio_hours": 5.403,
+  "wer": 0.5452,
+  "cer": 0.1965,
+  "num_params": 3880461,
+  "best_epoch": 39,
+  "valid_wer": 0.5544281460240432,
+  "eval_time_sec": 20.7,
+  "real_time_factor": 0.0011,
+  "device": "cuda"
+}

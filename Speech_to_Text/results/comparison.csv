@@ -1,0 +1,4 @@
+model,params,test_wer,test_cer,test_wer_lm,test_cer_lm,best_valid_wer,epochs_trained,time_per_epoch_sec,real_time_factor
+Basic RNN,376589,0.8728,0.4048,0.6939,0.3885,0.8741,40,58.2,0.001
+BiLSTM,3880461,0.5452,0.1965,0.3078,0.141,0.5544,40,72.5,0.0011
+wav2vec 2.0,90193565,0.0941,0.0281,0.0672,0.0224,0.0915,23,199.8,0.0042
